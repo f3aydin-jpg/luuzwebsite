@@ -1,12 +1,16 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import './temsili';
-import WallArtShop from './App';
+// Ana sayfa artık public/index.html içindeki "sonsuz duvar" (public/duvar/).
+// Yönetim paneli luuzposter.com/#yonetim adresinde açılır.
+const vitrin = document.getElementById('duvar');
+const yonetim = () => window.location.hash === '#yonetim';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <WallArtShop /> 
-  </React.StrictMode>
-);
+if (!vitrin || yonetim()) {
+  if (vitrin) {
+    vitrin.remove();
+    document.documentElement.style.cssText = 'height:auto;overflow:auto';
+    document.body.style.cssText = 'height:auto;overflow:auto;background:#fff';
+  }
+  import('./eski').then((m) => m.default(yonetim()));
+}
+window.addEventListener('hashchange', () => {
+  if (yonetim()) window.location.reload();
+});
