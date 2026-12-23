@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@700&display=swap" rel="stylesheet">
     
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="PtXQmkX6E7PPmgx3UoRcrcrlOjEnVC_SEzTxjZ-tIn0" />
@@ -28,7 +27,7 @@
     <meta name="revisit-after" content="7 days" />
     
     <!-- Theme & App -->
-    <meta name="theme-color" content="#d4a574" />
+    <meta name="theme-color" content="#c3c0b6" />
     <meta name="msapplication-TileColor" content="#1c1917" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -64,11 +63,11 @@
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
     
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Raleway:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.cdnfonts.com/css/tan-st-canard" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/duvar/stil.css" />
 
     <!-- Structured Data / JSON-LD -->
     <script type="application/ld+json">
@@ -80,7 +79,7 @@
       "url": "https://luuzposter.com",
       "logo": "https://luuzposter.com/logo.png",
       "image": "https://luuzposter.com/og-image.jpg",
-      "telephone": "+90 212 555 00 00",
+      "telephone": "+90 506 034 24 09",
       "email": "info@luuz.com.tr",
       "address": {
         "@type": "PostalAddress",
@@ -119,37 +118,9 @@
     }
     </script>
 
-    <!-- Product Schema for Rich Results -->
+    <!-- Product Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "LUUZ Duvar Posterleri",
-      "description": "En popüler duvar posterleri koleksiyonu",
-      "numberOfItems": 12,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@type": "Product",
-            "name": "Minimal Çizgiler Poster",
-            "description": "Modern ve minimal çizgilerle tasarlanmış duvar posteri",
-            "image": "https://luuzposter.com/products/minimal-cizgiler.jpg",
-            "brand": {
-              "@type": "Brand",
-              "name": "LUUZ"
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "450",
-              "priceCurrency": "TRY",
-              "availability": "https://schema.org/InStock"
-            }
-          }
-        }
-      ]
-    }
+{"@context": "https://schema.org", "@type": "ItemList", "name": "LUUZ Duvar Posterleri", "numberOfItems": 8, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "One Line Sipping Coffee with Cat", "sku": "00007", "image": "https://luuzposter.com/duvar/kahvekedi.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "450", "highPrice": "600", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Line People", "sku": "00009", "image": "https://luuzposter.com/duvar/ikili.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "450", "highPrice": "600", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Abstract 1", "sku": "00017", "image": "https://luuzposter.com/duvar/geo.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "450", "highPrice": "600", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Abstract 3", "sku": "00006", "image": "https://luuzposter.com/duvar/leke.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "450", "highPrice": "600", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Two Dogs Chatting", "sku": "00004", "image": "https://luuzposter.com/duvar/kopek.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "600", "highPrice": "850", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Puma Cat", "sku": "00016", "image": "https://luuzposter.com/duvar/puma.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "500", "highPrice": "700", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Neon Ruhlar", "sku": "00011", "image": "https://luuzposter.com/duvar/neon.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "450", "highPrice": "750", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Sonsuz Parıltı", "sku": "00010", "image": "https://luuzposter.com/duvar/pembe.jpg", "brand": {"@type": "Brand", "name": "LUUZ"}, "offers": {"@type": "AggregateOffer", "lowPrice": "500", "highPrice": "750", "offerCount": "4", "priceCurrency": "TRY", "availability": "https://schema.org/InStock"}}}]}
     </script>
 
     <!-- Breadcrumb Schema -->
@@ -185,7 +156,7 @@
           "name": "Kargo ne kadar sürede gelir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Siparişleriniz 2-4 iş günü içinde teslim edilir. 500₺ üzeri siparişlerde kargo ücretsizdir."
+            "text": "Siparişleriniz 2-4 iş günü içinde teslim edilir."
           }
         },
         {
@@ -210,12 +181,35 @@
   </head>
   <body>
     <noscript>
-      <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;">
-        <h1>LUUZ - Duvar Sanatı</h1>
-        <p>Bu siteyi görüntülemek için JavaScript'i etkinleştirmeniz gerekiyor.</p>
-        <p>Alternatif olarak bize ulaşın: info@luuz.com.tr</p>
-      </div>
+      <div style="padding:20px;font-family:Arial,sans-serif;overflow:auto;height:100%"><h1>LUUZ Duvar Posterleri</h1><ul><li>One Line Sipping Coffee with Cat: 450 TL’den</li><li>Line People: 450 TL’den</li><li>Abstract 1: 450 TL’den</li><li>Abstract 3: 450 TL’den</li><li>Two Dogs Chatting: 600 TL’den</li><li>Puma Cat: 500 TL’den</li><li>Neon Ruhlar: 450 TL’den</li><li>Sonsuz Parıltı: 500 TL’den</li></ul><p>Sipariş için: info@luuz.com.tr</p></div>
     </noscript>
     <div id="root"></div>
+    <div id="duvar">
+<canvas id="gl" tabindex="0" aria-label="Poster duvarı. Ok tuşlarıyla gez, Enter ile incele."></canvas>
+<header id="top">
+  <div class="bar"><h1><img class="logo" id="logo" src="/duvar/logo-white.png" alt="luuz poster" width="311" height="124"></h1><div class="r"><button id="mode">Akşam</button><button id="all">Liste</button><button id="cartb">Sepet <span id="n">0</span></button></div></div>
+  <div class="cats x" id="cats" role="group" aria-label="Kategoriler"></div>
+  <button id="ing">İçine gir</button>
+  <button id="back"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l-7 7 7 7"/></svg>Duvara dön</button>
+</header>
+<div id="hint">Duvarı sürükle</div>
+<section id="dock" aria-label="Seçili poster">
+  <div class="nr"><p id="nm"></p><div class="ic"><button class="st" id="pv" aria-label="Önceki poster"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="st" id="nx" aria-label="Sonraki poster"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="fv" aria-label="Kaydet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg></button></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="buy"><button class="pill o" id="look">İncele</button><button class="pill" id="add"><span>Sepete ekle</span><span id="pr"></span></button></div>
+</section>
+<p class="vh" id="say" role="status"></p>
+
+<dialog id="list" aria-label="Tüm posterler"></dialog>
+<dialog id="cart" aria-label="Sepet"></dialog>
+<dialog id="mine" aria-label="Duvarımda gör">
+  <div id="rm" tabindex="0" aria-label="Odadaki posterler. Ok tuşlarıyla taşı."><div id="sc"></div></div><p id="yk">Işık hazırlanıyor</p>
+  <div class="hd"><h2>Duvarımda</h2><button data-x>Kapat</button></div><input type="file" id="ph" accept="image/*" aria-label="Oda fotoğrafı seç">
+  <div class="mc"><p class="hl" id="hl" role="status"></p><div id="pn"></div><div class="tabs x" id="tabs" role="group" aria-label="Araçlar"></div><button class="pill" id="madd"></button></div>
+</dialog>
+<dialog id="plan" aria-label="Asma planı"></dialog>
+    </div>
+    <script src="/duvar/three.min.js"></script>
+    <script src="/duvar/duvar.js"></script>
   </body>
 </html>
