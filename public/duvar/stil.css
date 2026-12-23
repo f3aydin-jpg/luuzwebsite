@@ -55,6 +55,7 @@ a{color:inherit}img{display:block}
 .sw i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(128,128,128,.6)}
 .sw button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--room,var(--bg)),0 0 0 5px var(--fg)}
 #hint{position:fixed;left:50%;top:46%;translate:-50% -50%;z-index:2;pointer-events:none;background:#1a1916;color:#f3f1eb;border-radius:99px;padding:12px 20px;font-weight:650;white-space:nowrap;transition:opacity .4s,scale .4s}
+#zm{position:fixed;right:12px;top:46%;translate:0 -50%;z-index:2;display:grid;background:var(--bg);border-radius:99px;box-shadow:0 2px 14px rgba(0,0,0,.16);transition:opacity .3s}#zm button{width:44px;height:46px;display:grid;place-items:center;color:inherit}#zm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#zm button:disabled{opacity:.3;cursor:default}.det #zm{opacity:0;visibility:hidden}@media(min-width:900px){#zm{right:34px}}
 #hint.off{opacity:0;scale:.8}
 @media (min-width:900px){
  #top::before{bottom:-50px}#dock::before{inset:-20px 0 0;opacity:.75}.bar{padding:22px 34px 0}.bar .logo{height:38px}

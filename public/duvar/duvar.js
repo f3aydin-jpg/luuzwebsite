@@ -197,7 +197,7 @@ function plan(){const real=room!=='own',b=bbox(),cy=real?my:150,n=x=>Math.round(
 $('plan').onclick=e=>{const b=e.target.closest('button');if(b)$('plan').close()};
 
 /* 3B duvar */
-let CW=1.34;const cv=$('gl'),CH=1.78,NC=9,NR=5;let cells=[],snapF=1,R,cam,scene;
+let CW=1.34;const cv=$('gl'),CH=1.78,NC=13,NR=7;let cells=[],snapF=1,R,cam,scene;
 let px=0,py=0,tx=0,ty=0,vx=0,vy=0,bend=0,D=0,ry=0,rx=0,tr=0,trx=0,wpp=.004,fly=0,raf=0,last=0,born=0;
 const mod=(a,n)=>((a%n)+n)%n,cx=c=>c*CW,cy=(c,r)=>r*CH+(mod(c,2)?CH/2:0);
 const item=(c,r)=>L[mod(c*(L.length>7?5:1)+r*(L.length>7?3:L.length>2?2:1),L.length)];
@@ -208,8 +208,18 @@ function goTo(id){$('hint').classList.add('off');L=P;cat='Tümü';drawCats();cel
 function fit(){if(!cam)return;const w=innerWidth,h=innerHeight,a=w/h,t=$('top').getBoundingClientRect().bottom,b=$('dock').getBoundingClientRect().top;
  const wide=w>=900,nw=wide?1.34:1.15;if(nw!==CW){const[c,r]=focusCell();CW=nw;tx=px=cx(c);ty=py=cy(c,r)}
  const room=(wide?h-70-24:b-t)-16,V=Math.max((wide?1.98:1.72)*h/room,1.7/a);
- cam.aspect=a;cam.position.z=V/2/Math.tan(cam.fov*Math.PI/360);camY=-V*((h/2-(wide?(det?74+(h-250)/2+10:h*.47):(t+b)/2))/h);wpp=V/h;R.setSize(w,h,false);R.getDrawingBufferSize(X.R.value);X.V.value.set(V*a,V);cam.updateProjectionMatrix();
- dz=Math.min(1.5,(wide?h-250:b-t-24)*wpp/1.56,(w-44)*wpp/1.16);wake()}
+ cam.aspect=a;V0=V;zmin=Math.max(.36,V*a/((NC-2.4)*CW),V/((NR-2.4)*CH));CY0=-V*((h/2-(wide?(det?74+(h-250)/2+10:h*.47):(t+b)/2))/h);W0=V/h;R.setSize(w,h,false);R.getDrawingBufferSize(X.R.value);cam.updateProjectionMatrix();kam();zui();
+ dz=Math.min(1.5,(wide?h-250:b-t-24)*W0/1.56,(w-44)*W0/1.16);wake()}
+/* yakınlık: zt hedef, zm o anki; posteri incelerken 1'e döner */
+let zm=1,zt=1,zmin=.4,V0=2,W0=.004,CY0=0,ZE=1;const ZMAX=2.4;
+function kam(){ZE=Math.exp(Math.log(zm)*(1-D));const V=V0/ZE;cam.position.z=V/2/Math.tan(cam.fov*Math.PI/360);camY=CY0/ZE;wpp=W0/ZE;X.V.value.set(V*cam.aspect,V)}
+function zui(){$('zo').disabled=zt<=zmin+.01;$('zi').disabled=zt>=ZMAX-.01}
+/* x,y verilirse o nokta parmağın altında sabit kalır */
+function zoom(z,x,y){z=Math.max(zmin,Math.min(ZMAX,z));if(!R||det)return;$('hint').classList.add('off');
+ if(x!==undefined){const k=1/zm-1/z,sx=(x-innerWidth/2)*W0,sy=CY0-(y-innerHeight/2)*W0;tx+=sx*k;ty+=sy*k;px+=sx*k;py+=sy*k;zm=z;const n=item(...focusCell());if(n!==F){F=n;ui()}}
+ zt=z;zui();wake()}
+const otur=()=>{if(zt<=1.15)setT(...focusCell());else wake()};
+const adim=y=>{zoom(zt*(y>0?1.45:1/1.45));if(Math.abs(zt-1)<.12)zoom(1);otur()};
 let J=0,EY=null,ex=0,ey=0,camY=0,dz=1,fk=0,N=0,clock=0,idle=0,wallM;
 const X={N:{value:0},Q:{value:null},R:{value:null},O:{value:null},V:{value:null},P:{value:null},W:{value:null},C:{value:0},D:{value:0}};
 const VS=`uniform float U,K,A;varying vec2 v;varying float a,l;
@@ -270,16 +280,16 @@ const wake=()=>{if(!raf&&R){clearTimeout(idle);last=performance.now()-16;raf=req
 const rest=()=>{if(document.hidden||document.querySelector('dialog[open]'))idle=setTimeout(rest,400);else wake()};
 const COL={ahsap:0x94714a,siyah:0x101010,beyaz:0xf6f6f4};
 function tick(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;born+=dt;const e=k=>calm?1:1-Math.exp(-dt*k);
+ const dt=Math.max(.002,Math.min(.05,(now-last)/1000));last=now;born+=dt;const e=k=>calm?1:1-Math.exp(-dt*k);
  const ox=px,oy=py;px+=(tx-px)*e(8);py+=(ty-py)*e(8);const sp=Math.hypot(px-ox,py-oy)/dt;
- bend+=(Math.min(sp,9)*.011-bend)*e(7);D+=((det?1:0)-D)*e(6);ry+=(tr-ry)*e(9);rx+=(trx-rx)*e(9);J+=((ins?1:0)-J)*e(3.4);const sx=ins?ex+Math.sin(clock*.55)*.030*(dg?0:1):0,sy=ins?ey+Math.cos(clock*.43)*.018*(dg?0:1):0;EY.x+=(sx-EY.x)*e(4);EY.y+=(sy-EY.y)*e(4);snapF+=((det&&D>.55&&fk>.9?1:0)-snapF)*e(10);N+=((gece?1:0)-N)*e(3.2);clock+=dt;X.N.value=N;X.C.value=clock;X.P.value.set(px,py+camY);X.O.value.set(-Math.sin(px*.16)*.05,-Math.sin(py*.16)*.05);AL.intensity=1.5-.75*N;
- let busy=Math.abs(tx-px)+Math.abs(ty-py)+bend+Math.abs((det?1:0)-D)+Math.abs(tr-ry)+Math.abs(trx-rx)+(det?1-snapF:snapF)+(ins?1:J)+Math.abs((gece?1:0)-N)>.004||fly>0;
+ bend+=(Math.min(sp,9)*.011-bend)*e(7);D+=((det?1:0)-D)*e(6);zm+=(zt-zm)*e(7);kam();ry+=(tr-ry)*e(9);rx+=(trx-rx)*e(9);J+=((ins?1:0)-J)*e(3.4);const sx=ins?ex+Math.sin(clock*.55)*.030*(dg?0:1):0,sy=ins?ey+Math.cos(clock*.43)*.018*(dg?0:1):0;EY.x+=(sx-EY.x)*e(4);EY.y+=(sy-EY.y)*e(4);snapF+=((det&&D>.55&&fk>.9?1:0)-snapF)*e(10);N+=((gece?1:0)-N)*e(3.2);clock+=dt;X.N.value=N;X.C.value=clock;X.P.value.set(px,py+camY);X.O.value.set(-Math.sin(px*.16)*.05,-Math.sin(py*.16)*.05);AL.intensity=1.5-.75*N;
+ let busy=Math.abs(zt-zm)*2+Math.abs(tx-px)+Math.abs(ty-py)+bend+Math.abs((det?1:0)-D)+Math.abs(tr-ry)+Math.abs(trx-rx)+(det?1-snapF:snapF)+(ins?1:J)+Math.abs((gece?1:0)-N)>.004||fly>0;
  if(fly>0){fly+=dt/1.25;if(fly>=1)fly=0}
- const c0=Math.round(px/CW)-(NC>>1),r0=Math.round(py/CH)-(NR>>1),[fc,fr]=focusCell(),K=(.045-bend)*(1-D);cam.position.x=0;cam.position.y=camY;
+ const c0=Math.round(px/CW)-(NC>>1),r0=Math.round(py/CH)-(NR>>1),[fc,fr]=focusCell(),K=(.045-bend)*(1-D)*Math.min(1,ZE*ZE),HW=V0/ZE/2,HX=HW*cam.aspect,uz=Math.max(0,Math.min(1,(1-ZE)*2.4));cam.position.x=0;cam.position.y=camY;
  fg.visible=false;
  for(const o of cells){
   const c=c0+mod(o.i-c0,NC),r=r0+mod(o.j-r0,NR);
-  if(c!==o.c||r!==o.r){o.c=c;o.r=r;o.it=item(c,r);o.u.T.value=tex[o.it.id];o.k=calm?1:0;o.swap=false;o.wait=Math.hypot(cx(c)-tx,cy(c,r)-ty)*.13+(born<1?.25:0)}
+  if(c!==o.c||r!==o.r){o.c=c;o.r=r;o.it=item(c,r);o.u.T.value=tex[o.it.id];o.k=calm?1:0;o.swap=false;o.wait=born<1?Math.hypot(cx(c)-tx,cy(c,r)-ty)*.13+.25:Math.min(.25,Math.hypot(cx(c)-tx,cy(c,r)-ty)*.13)}
   const on=c===fc&&r===fr;let g=1;
   if(o.swap||(D>.02&&det&&!on))g=0;
   if(o.wait>0){o.wait-=dt;busy=true}else{o.k+=(g-o.k)*e(g?4.2:8);if(o.swap&&o.k<.03){o.it=item(c,r);o.u.T.value=tex[o.it.id];o.swap=false;o.wait=.04+Math.random()*.25}}
@@ -289,23 +299,28 @@ function tick(now){
   if(on&&fly>0){const a=Math.min(1,fly/.34),b=Math.max(0,Math.min(1,(fly-.34)/.36)),q=b*b*(3-2*b),V=cam.position.z*2*Math.tan(cam.fov*Math.PI/360);
    if(fly<.7){U*=(1-a*a);x+=(V*cam.aspect/2-.25-x)*q;y+=(V/2+camY-.7*sc*(1-q*.75)-.05-y)*q;sc*=1-q*.75;tilt=-q*1.1;zz+=.3*Math.sin(b*3.14);if(b>=1)A=0}else{const w=(fly-.7)/.3;U*=w*w*(3-2*w)}
    if(fly>=.68&&!o.hit){o.hit=1;hit()}}else o.hit=0;
-  u.U.value=Math.max(.0001,U);u.K.value=K;u.A.value=A;u.B.value=1;u.Z.value=.5+.5*o.f;if(on&&J>.002&&DR[o.it.id]){u.H.value=init.dt(o.it.id);u.H2.value=init.dt(o.it.id+'-arka','jpg');u.I.value=J*DR[o.it.id];u.Sea.value=o.it.id==='deniz'?1:0;const V2=cam.position.z*2*Math.tan(cam.fov*Math.PI/360),big=cam.aspect<1?Math.max(V2*cam.aspect*1.0,V2/1.4)*.97:V2/1.4*1.12;sc+=(big-sc)*J;y+=(camY-y)*J}else u.I.value=0;if(on)fk=o.k;u.S.value=ry*.55+rx*.3+.35;u.G.value=on?D*(frame==='yok'?.35:1):0;
-  o.m.visible=o.s.visible=A>.02;o.m.position.set(x,y,zz);o.m.scale.setScalar(sc);o.m.rotation.set(on?rx*D:0,on?ry*D:0,tilt);o.m.renderOrder=on?5:1;
+  u.U.value=Math.max(.0001,U);u.K.value=K;u.A.value=A;u.B.value=1;u.Z.value=.5+.5*Math.max(o.f,uz);if(on&&J>.002&&DR[o.it.id]){u.H.value=init.dt(o.it.id);u.H2.value=init.dt(o.it.id+'-arka','jpg');u.I.value=J*DR[o.it.id];u.Sea.value=o.it.id==='deniz'?1:0;const V2=cam.position.z*2*Math.tan(cam.fov*Math.PI/360),big=cam.aspect<1?Math.max(V2*cam.aspect*1.0,V2/1.4)*.97:V2/1.4*1.12;sc+=(big-sc)*J;y+=(camY-y)*J}else u.I.value=0;if(on)fk=o.k;u.S.value=ry*.55+rx*.3+.35;u.G.value=on?D*(frame==='yok'?.35:1):0;
+  o.m.visible=o.s.visible=A>.02&&(on||Math.abs(x)<HX+1.1&&Math.abs(y-camY)<HW+1.3);o.m.position.set(x,y,zz);o.m.scale.setScalar(sc);o.m.rotation.set(on?rx*D:0,on?ry*D:0,tilt);o.m.renderOrder=on?5:1;
   o.s.position.set(x+.03*D,y-.05*o.f,on?-.05-.1*D:-.03);o.s.scale.setScalar(sc*(1+.03*o.f));o.s.renderOrder=on?4:0;if(on&&fly>0)o.s.visible=false;
   if(on&&det&&frame!=='yok'&&snapF>.02&&!fly){fg.visible=true;fg.position.set(x,y,zz+.0);fg.rotation.copy(o.m.rotation);const k=1+(1-snapF)*.5;fg.scale.set(sc*k,sc*k,sc);fg.userData.mat.color.setHex(COL[frame]);fg.userData.mat.transparent=snapF<.98;fg.userData.mat.opacity=snapF}
  }
  R.render(scene,cam);raf=busy?requestAnimationFrame(tick):0;if(!raf&&!calm){clearTimeout(idle);idle=setTimeout(rest,45)}
 }
-let dg=null;
-cv.onpointerdown=e=>{if(dg)return;cv.setPointerCapture(e.pointerId);dg={id:e.pointerId,c:focusCell(),x:e.clientX,y:e.clientY,tx,ty,m:0,h:[[e.timeStamp,e.clientX,e.clientY]]}};
-cv.onpointermove=e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.h.push([e.timeStamp,e.clientX,e.clientY]);if(dg.h.length>6)dg.h.shift();if(dg.m<5)return;
- if(ins){ex=Math.max(-.12,Math.min(.12,-dx*.0011));ey=Math.max(-.12,Math.min(.12,dy*.0009))}else if(det){tr=dx*.011;trx=Math.max(-.6,Math.min(.6,dy*.006))}else{$('hint').classList.add('off');tx=dg.tx-dx*wpp*1.35;ty=dg.ty+dy*wpp*1.35;const n=item(...focusCell());if(n!==F){F=n;ui()}}wake()};
-cv.onpointerup=cv.onpointercancel=e=>{if(!dg||e.pointerId!==dg.id)return;const h=dg.h,a=h[0],m=dg.m,s0=dg.c,DX=e.clientX-dg.x,DY=e.clientY-dg.y;dg=null;
+let dg=null,pz=null;const pt=new Map(),ara=()=>{const[a,b]=[...pt.values()];return[Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),(a[0]+b[0])/2,(a[1]+b[1])/2]};
+cv.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2&&!det){cv.setPointerCapture(e.pointerId);dg=null;pz=[...ara(),zm];return}if(dg||pz)return;cv.setPointerCapture(e.pointerId);dg={id:e.pointerId,c:focusCell(),x:e.clientX,y:e.clientY,tx,ty,m:0,h:[[e.timeStamp,e.clientX,e.clientY]]}};
+cv.onpointermove=e=>{if(pt.has(e.pointerId))pt.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pz){if(pt.size<2)return;const[d,x,y]=ara(),k=wpp;tx-=(x-pz[1])*k;px-=(x-pz[1])*k;ty+=(y-pz[2])*k;py+=(y-pz[2])*k;pz[1]=x;pz[2]=y;return zoom(pz[3]*d/pz[0],x,y)}
+ if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.h.push([e.timeStamp,e.clientX,e.clientY]);if(dg.h.length>6)dg.h.shift();if(dg.m<5)return;
+ if(ins){ex=Math.max(-.12,Math.min(.12,-dx*.0011));ey=Math.max(-.12,Math.min(.12,dy*.0009))}else if(det){tr=dx*.011;trx=Math.max(-.6,Math.min(.6,dy*.006))}else{$('hint').classList.add('off');const q=wpp*(zt>1.15?1.05:1.35);tx=dg.tx-dx*q;ty=dg.ty+dy*q;const n=item(...focusCell());if(n!==F){F=n;ui()}}wake()};
+cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);if(pz){if(!pt.size){pz=null;otur()}return}if(!dg||e.pointerId!==dg.id)return;const h=dg.h,a=h[0],m=dg.m,s0=dg.c,DX=e.clientX-dg.x,DY=e.clientY-dg.y;dg=null;
  if(ins){ex=ey=0;if(m<5)leave();return wake()}if(det){tr=trx=0;if(m<5)leave();return wake()}
- if(m<5){const c=near(tx+(e.clientX-innerWidth/2)*wpp,ty+camY-(e.clientY-innerHeight/2)*wpp),f=focusCell();return c[0]===f[0]&&c[1]===f[1]?enter():setT(...c)}
- const t=Math.max(16,e.timeStamp-a[0]),sx=(e.clientX-a[1])/t,sy=(e.clientY-a[2])/t;tx-=sx*wpp*190;ty+=sy*wpp*190;let[c,r]=focusCell();if(c===s0[0]&&r===s0[1]&&Math.max(Math.abs(DX),Math.abs(DY))>36){if(Math.abs(DX)>Math.abs(DY)){c-=Math.sign(DX);r=near(cx(c),ty)[1]}else r+=Math.sign(DY)}setT(c,r)};
-let wt;cv.addEventListener('wheel',e=>{e.preventDefault();if(det)return;$('hint').classList.add('off');tx+=e.deltaX*wpp;ty-=e.deltaY*wpp;const n=item(...focusCell());if(n!==F){F=n;ui()}wake();clearTimeout(wt);wt=setTimeout(()=>setT(...focusCell()),130)},{passive:false});
-cv.onkeydown=e=>{const[c,r]=focusCell(),k={ArrowLeft:[-1,mod(c,2)?0:0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k&&!det){e.preventDefault();$('hint').classList.add('off');setT(c+k[0],r+k[1])}else if(e.key==='Enter')enter()};
+ if(m<5){const c=near(tx+(e.clientX-innerWidth/2)*wpp,ty+camY-(e.clientY-innerHeight/2)*wpp),f=focusCell();if(zt<.8){zoom(1);return setT(...c)}return c[0]===f[0]&&c[1]===f[1]?enter():setT(...c)}
+ const t=Math.max(16,e.timeStamp-a[0]),sx=(e.clientX-a[1])/t,sy=(e.clientY-a[2])/t;tx-=sx*wpp*190;ty+=sy*wpp*190;if(zt>1.15){const n=item(...focusCell());if(n!==F){F=n;ui()}return wake()}let[c,r]=focusCell();if(c===s0[0]&&r===s0[1]&&Math.max(Math.abs(DX),Math.abs(DY))>36){if(Math.abs(DX)>Math.abs(DY)){c-=Math.sign(DX);r=near(cx(c),ty)[1]}else r+=Math.sign(DY)}setT(c,r)};
+let wt;cv.addEventListener('wheel',e=>{e.preventDefault();if(det)return;$('hint').classList.add('off');if(e.ctrlKey||e.metaKey){zoom(zm*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.009),e.clientX,e.clientY);clearTimeout(wt);wt=setTimeout(otur,220);return}tx+=e.deltaX*wpp;ty-=e.deltaY*wpp;const n=item(...focusCell());if(n!==F){F=n;ui()}wake();clearTimeout(wt);wt=setTimeout(otur,130)},{passive:false});
+/* Safari (Mac) dokunmatik yüzeyde kendi olayını gönderir */
+let gz=1;cv.addEventListener('gesturestart',e=>{e.preventDefault();gz=zm});cv.addEventListener('gesturechange',e=>{e.preventDefault();if(!pt.size)zoom(gz*e.scale,e.clientX,e.clientY)});cv.addEventListener('gestureend',e=>{e.preventDefault();if(!pt.size)otur()});
+$('zi').onclick=()=>adim(1);$('zo').onclick=()=>adim(-1);
+cv.onkeydown=e=>{const[c,r]=focusCell(),k={ArrowLeft:[-1,mod(c,2)?0:0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k&&!det){e.preventDefault();$('hint').classList.add('off');setT(c+k[0],r+k[1])}else if(e.key==='Enter')enter();else if(!e.ctrlKey&&!e.metaKey&&!det){if(e.key==='+'||e.key==='=')adim(1);else if(e.key==='-')adim(-1);else if(e.key==='0'){zoom(1);otur()}}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&det&&!document.querySelector('dialog[open]'))leave()});
 function enter(){det=true;snapF=0;setT(...focusCell());$('hint').classList.add('off');tr=.5;ui();wake();setTimeout(()=>{if(!dg){tr=0;wake()}},650)}
 $('ing').onclick=()=>{init.dt(F.id);init.dt(F.id+'-arka','jpg');$('hint').classList.add('off');ins=true;ex=ey=0;tr=trx=0;ui();wake();$('say').textContent='Posterin içindesin. Sürükleyerek etrafına bak.'};
