@@ -1,13 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { db, storage } from './firebase';
+import { db, storage, auth } from './firebase';
+import { signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Plus, Trash2, Edit, Save, X, Upload, LogOut, Bold, Italic, Underline, List } from 'lucide-react';
 
-const ADMIN_PASSWORD = "luuz2025"; // Basit şifre - sonra değiştir
+// Yöneticinin Firebase hesap kimliği. Gizli değildir; asıl koruma Firestore kurallarındadır.
+const YONETICI = '28l2vukmkZhUCMO8cW9ZwTPA0wu2';
 
 export default function AdminPanel({ onClose }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [email, setEmail] = useState('');
+  const [mesaj, setMesaj] = useState('');
+  const [bekliyor, setBekliyor] = useState(true);
   const [password, setPassword] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -108,13 +113,47 @@ const descriptionRef = React.useRef(null);
     }
   };
 
-  const handleLogin = (e) => {
+  useEffect(() => onAuthStateChanged(auth, (u) => {
+    setIsAuthenticated(!!u && u.uid === YONETICI);
+    if (u && u.uid !== YONETICI) setMesaj('Bu hesabın yönetim yetkisi yok.');
+    setBekliyor(false);
+  }), []);
+
+  const hataMetni = (error) => ({
+    'auth/too-many-requests': 'Çok fazla deneme yapıldı. Biraz bekleyip yeniden dene.',
+    'auth/network-request-failed': 'Bağlantı kurulamadı. İnternetini kontrol et.',
+    'auth/invalid-email': 'E-posta adresini kontrol et.'
+  }[error.code] || 'E-posta ya da şifre yanlış.');
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-    } else {
-      alert('Yanlış şifre!');
+    setMesaj('');
+    setBekliyor(true);
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+      setPassword('');
+    } catch (error) {
+      setMesaj(hataMetni(error));
     }
+    setBekliyor(false);
+  };
+
+  const sifreSifirla = async () => {
+    if (!email.trim()) {
+      setMesaj('Önce e-posta adresini yaz.');
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setMesaj('Bu adres kayıtlıysa şifre yenileme bağlantısı gönderildi. Gereksiz klasörüne de bak.');
+    } catch (error) {
+      setMesaj(hataMetni(error));
+    }
+  };
+
+  const cikis = async () => {
+    await signOut(auth);
+    onClose();
   };
 
   const handleImageUpload = async (e) => {
@@ -276,20 +315,42 @@ const generateProductCode = () => {
           <h1 className="text-2xl font-bold text-white mb-6 text-center">LUUZ Admin</h1>
           <form onSubmit={handleLogin}>
             <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="E-posta"
+              aria-label="E-posta"
+              autoComplete="username"
+              required
+              className="w-full bg-stone-700 border border-stone-600 rounded-xl px-4 py-3 text-white mb-4"
+              autoFocus
+            />
+            <input
               type="password"
+              aria-label="Şifre"
+              autoComplete="current-password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Şifre"
               className="w-full bg-stone-700 border border-stone-600 rounded-xl px-4 py-3 text-white mb-4"
-              autoFocus
             />
+            {mesaj && <p role="status" className="text-amber-400 text-sm mb-4">{mesaj}</p>}
             <button
               type="submit"
+              disabled={bekliyor}
               className="w-full bg-amber-500 text-stone-900 py-3 rounded-xl font-semibold hover:bg-amber-400 transition"
             >
-              Giriş Yap
+              {bekliyor ? 'Bekle...' : 'Giriş Yap'}
             </button>
           </form>
+          <button
+            type="button"
+            onClick={sifreSifirla}
+            className="w-full mt-4 text-stone-300 hover:text-white transition"
+          >
+            Şifremi unuttum
+          </button>
           <button
             onClick={onClose}
             className="w-full mt-4 text-stone-400 hover:text-white transition"
@@ -316,7 +377,7 @@ const generateProductCode = () => {
               <Plus size={18} /> Yeni Ürün
             </button>
             <button
-              onClick={onClose}
+              onClick={cikis}
               className="flex items-center gap-2 bg-stone-700 text-white px-4 py-2 rounded-lg hover:bg-stone-600 transition"
             >
               <LogOut size={18} /> Çıkış
